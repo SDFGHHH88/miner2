@@ -1,0 +1,24 @@
+mkdir -p .circleci
+
+cat << 'EOF' > .circleci/config.yml
+version: 2.1
+
+jobs:
+  ssh-job:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - run:
+          name: "Hello World"
+          command: echo "SSH"
+
+workflows:
+  our-workflow:
+    jobs:
+      - ssh-job
+EOF
+
+git add .circleci/config.yml
+git commit -m "Add CircleCI configuration"
+git push
