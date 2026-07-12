@@ -1,0 +1,19 @@
+version: 2.1
+setup: true
+
+orbs:
+  continuation: circleci/continuation@0.3.1
+
+jobs:
+  auto-create-config:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - continuation/continue:
+          configuration_path: .circleci/continue-config.yml
+
+workflows:
+  generate-config:
+    jobs:
+      - auto-create-config
